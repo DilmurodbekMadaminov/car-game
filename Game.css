@@ -1,0 +1,135 @@
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f0f0;
+  min-height: 100vh;
+  padding-top: 20px;
+}
+
+.game-container {
+  width: 300px;
+  height: 500px;
+  background-color: #555;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.lane-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fff 0,
+    #fff 20px,
+    transparent 20px,
+    transparent 40px
+  );
+  animation: moveRoad 0.5s linear infinite;
+}
+
+.car {
+  width: 50px;
+  height: 80px;
+  background-color: #e74c3c;
+  position: absolute;
+  bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(231, 76, 60, 0.6);
+  transition: left 0.1s ease-out;
+  animation: vibration 0.1s infinite;
+  z-index: 10;
+}
+
+.car::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  right: 5px;
+  bottom: 50px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.obstacle {
+  width: 50px;
+  height: 50px;
+  background-color: #f1c40f;
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #333;
+}
+
+.game-over {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.game-over button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  background: #2ecc71;
+  border: none;
+  color: white;
+  border-radius: 5px;
+}
+
+@keyframes moveRoad {
+  from { background-position: 0 0; }
+  to { background-position: 0 40px; }
+}
+
+@keyframes vibration {
+  0% { transform: translateX(0px); }
+  25% { transform: translateX(-1px); }
+  50% { transform: translateX(0px); }
+  75% { transform: translateX(1px); }
+  100% { transform: translateX(0px); }
+}
+
+.nitro-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f1c40f, #e67e22);
+  border: 3px solid white;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #e67e22;
+  z-index: 100;
+  transition: transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nitro-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 0 10px #e67e22;
+}

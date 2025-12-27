@@ -1,0 +1,221 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; background-color: #2ecc71; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.game-area {
+    width: 400px;
+    height: 100vh;
+    background-color: #2d3436;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-left: 7px dashed #c0392b;
+    border-right: 7px dashed #c0392b;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+.car {
+    width: 50px;
+    height: 90px;
+    background: #00d2d3;
+    position: absolute;
+    bottom: 100px;
+    border-radius: 15px;
+    box-shadow: 
+        -4px 15px 0 0 #333, 4px 15px 0 0 #333, /* Oldi g'ildiraklar */
+        -4px 65px 0 0 #333, 4px 65px 0 0 #333, /* Orqa g'ildiraklar */
+        0 5px 15px rgba(0,0,0,0.3);
+    z-index: 5;
+    background-image: 
+        linear-gradient(to bottom, #2c3e50 0%, #2c3e50 100%), /* Old oyna */
+        linear-gradient(to bottom, #2c3e50 0%, #2c3e50 100%), /* Orqa oyna */
+        linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%); /* Tom qismi */
+    background-size: 
+        40px 15px, 
+        40px 10px, 
+        30px 25px;
+    background-position: 
+        center 25px, 
+        center 65px, 
+        center 40px;
+    background-repeat: no-repeat;
+}
+.car::before, .enemy::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 40px;
+    height: 10px;
+    background: #f1c40f;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #f1c40f; /* Headlights */
+}
+.car::after, .enemy::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 40px;
+    height: 10px;
+    background: #c0392b;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #c0392b; /* Taillights */
+}
+.enemy {
+    width: 50px;
+    height: 90px;
+    position: absolute;
+    border-radius: 15px;
+    box-shadow: 
+        -4px 15px 0 0 #333, 4px 15px 0 0 #333,
+        -4px 65px 0 0 #333, 4px 65px 0 0 #333,
+        0 5px 15px rgba(0,0,0,0.3);
+    z-index: 5;
+    background-image: 
+        linear-gradient(to bottom, #2c3e50 0%, #2c3e50 100%),
+        linear-gradient(to bottom, #2c3e50 0%, #2c3e50 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%);
+    background-size: 40px 15px, 40px 10px, 30px 25px;
+    background-position: center 25px, center 65px, center 40px;
+    background-repeat: no-repeat;
+}
+.line {
+    width: 10px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.5);
+    position: absolute;
+    left: 195px;
+}
+.start-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, #1e272e, #485460);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 0 30px rgba(0, 210, 211, 0.5);
+    border: 2px solid #00d2d3;
+    width: 300px;
+}
+.start-screen h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #00d2d3;
+    text-shadow: 0 0 10px #00d2d3;
+    text-transform: uppercase;
+}
+.start-screen p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+.score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: transparent;
+    color: #00d2d3;
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00d2d3;
+    z-index: 20;
+}
+.controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    pointer-events: none; /* Buttonlar bosilishi uchun */
+}
+.btn {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(5px);
+    transition: transform 0.1s;
+}
+.btn:active {
+    transform: scale(0.9);
+    background: rgba(0, 210, 211, 0.3);
+}
+.hide { display: none; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.finish-line {
+    position: absolute;
+    width: 100%;
+    height: 50px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 20px,
+        #000 20px,
+        #000 40px
+    );
+    top: -100px;
+    z-index: 4;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.level-indicator {
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    color: #f1c40f;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px #f1c40f;
+    z-index: 20;
+}
+
+.btn-menu {
+    display: block;
+    width: 80%;
+    margin: 15px auto;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #00d2d3;
+    color: #00d2d3;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-menu:hover {
+    background: #00d2d3;
+    color: #fff;
+    box-shadow: 0 0 15px #00d2d3;
+    transform: scale(1.05);
+}
+
+.tree {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #2ecc71 20%, #27ae60 100%);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    border: 2px solid #219150;
+}
